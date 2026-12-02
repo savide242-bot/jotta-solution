@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+    background-color: #f7f3eb;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar-track {
+  background: #060e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f4b7d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+
+/* Infinite Horizontal Marquee for Main Branches */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slow architectural Ken Burns motion on Hero image */
+@keyframes kenburns-slow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-slow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle architectural drafting grid drift */
+@keyframes grid-drift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+.animate-grid-drift {
+  animation: grid-drift 18s linear infinite;
+}
+
+/* Hero Staggered Mask Entrance */
+@keyframes hero-mask-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-animate-1 {
+  animation: hero-mask-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+.hero-animate-2 {
+  animation: hero-mask-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.hero-animate-3 {
+  animation: hero-mask-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.hero-animate-4 {
+  animation: hero-mask-up 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+/* Bespoke Kinetic Sweep Button */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+  transform: translateX(-100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-sweep:hover::before {
+  transform: translateX(100%);
+}
+
+/* Architectural Curtain Reveal for Media */
+.clip-curtain-hidden {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0.3;
+  transform: scale(1.06);
+}
+
+.clip-curtain-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Accessibility: honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-kenburns,
+  .animate-grid-drift,
+  .hero-animate-1,
+  .hero-animate-2,
+  .hero-animate-3,
+  .hero-animate-4 {
+    animation: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

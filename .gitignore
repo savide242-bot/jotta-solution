@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+.DS_Store
+*.log
+enhance_images.py
+save_new_images.py
+save_batch_3.py
+save_batch_4.py
