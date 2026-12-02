@@ -19,7 +19,7 @@ export default function About() {
               {COMPANY_INFO.name}
             </h1>
             <p className="hero-animate-3 mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              {COMPANY_INFO.slogan} Atuamos com compromisso e organização em arquitetura, construção civil e soluções técnicas em todo Moçambique.
+              {COMPANY_INFO.slogan} Soluções técnicas completas em arquitetura, construção civil, eletricidade, segurança eletrónica, canalização e refrigeração em todo Moçambique.
             </p>
           </div>
         </div>
@@ -30,21 +30,24 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <Reveal direction="left" className="lg:col-span-7 space-y-6">
+            <Reveal direction="left" className="lg:col-span-7 space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan-700">
                 Apresentação da Empresa
               </p>
               <h2 className="text-3xl font-bold font-heading text-brand-navy-950 leading-tight">
-                Do planeamento técnico à execução segura no terreno
+                Qualidade, confiança e excelência em cada solução
               </h2>
               <p className="text-base text-slate-700 leading-relaxed">
-                A <strong>Jotta Solution Lda</strong> dedica-se à conceção de projetos arquitetónicos, execução de obras de construção civil, acabamentos e instalação de infraestruturas técnicas — incluindo engenharia elétrica, canalização, refrigeração, controlo de acessos, automação de portões, Starlink e sistemas de segurança eletrónica.
+                A <strong>Jotta Solution Lda</strong> é uma empresa dedicada a oferecer soluções técnicas completas, pautadas pelo profissionalismo, qualidade e compromisso com cada cliente.
               </p>
               <p className="text-base text-slate-700 leading-relaxed">
-                Com sede em <strong>{COMPANY_INFO.address}</strong> e atuação em todo <strong>Moçambique</strong>, estruturamos o nosso trabalho para que clientes particulares, escolas, ginásios, estabelecimentos comerciais e empresas encontrem rigor na execução, atenção aos detalhes e comunicação clara em todas as etapas.
+                Actuamos em diferentes áreas, reunindo conhecimento técnico, experiência e uma equipa preparada para responder às necessidades de cada projecto, desde a concepção até à execução.
+              </p>
+              <p className="text-base text-slate-700 leading-relaxed">
+                A nossa prioridade é entregar resultados com rigor, responsabilidade e atenção ao detalhe, construindo relações de confiança e garantindo um elevado padrão de qualidade em tudo o que fazemos.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
                 <div className="flex items-start gap-2.5 text-sm text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-brand-cyan-600 shrink-0 mt-1" />
                   <span>Desenho técnico e planeamento rigoroso</span>
@@ -55,11 +58,11 @@ export default function About() {
                 </div>
                 <div className="flex items-start gap-2.5 text-sm text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-brand-cyan-600 shrink-0 mt-1" />
-                  <span>Equipa identificada e comprometida</span>
+                  <span>Equipa identificada e preparada</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-sm text-slate-700">
                   <CheckCircle2 className="w-4 h-4 text-brand-cyan-600 shrink-0 mt-1" />
-                  <span>Soluções ajustadas às necessidades reais</span>
+                  <span>Atendimento 24 horas em todo Moçambique</span>
                 </div>
               </div>
             </Reveal>
@@ -83,61 +86,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Missão, Visão e Valores */}
-      <section className="py-20 bg-brand-cream-deep/60 border-b border-brand-cream-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan-700 mb-2">
-              Princípios Institucionais
-            </p>
-            <h2 className="text-3xl font-bold font-heading text-brand-navy-950">
-              Missão, Visão e Valores
-            </h2>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Reveal delay={0} className="bg-brand-cream-light border border-brand-cream-border p-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-cyan-700 block mb-3">
-                Missão
-              </span>
-              <h3 className="font-heading font-bold text-xl text-brand-navy-950 mb-3">
-                Construir com seriedade e competência
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Prestar serviços de arquitetura, construção civil e soluções técnicas com organização, cuidado nos acabamentos e respeito pelas expectativas e pelo investimento de cada cliente.
-              </p>
-            </Reveal>
-
-            <Reveal delay={80} className="bg-brand-cream-light border border-brand-cream-border p-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-cyan-700 block mb-3">
-                Visão
-              </span>
-              <h3 className="font-heading font-bold text-xl text-brand-navy-950 mb-3">
-                Referência em confiança e execução
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Consolidar a Jotta Solution Lda em todo Moçambique como um parceiro técnico reconhecido pela clareza dos projetos, solidez das obras e fiabilidade das instalações entregues.
-              </p>
-            </Reveal>
-
-            <Reveal delay={160} className="bg-brand-cream-light border border-brand-cream-border p-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-cyan-700 block mb-3">
-                Valores
-              </span>
-              <h3 className="font-heading font-bold text-xl text-brand-navy-950 mb-3">
-                O que orienta cada trabalho
-              </h3>
-              <ul className="text-sm text-slate-700 space-y-2.5 leading-relaxed">
-                <li><strong>Qualidade:</strong> atenção ao detalhe em materiais e execução.</li>
-                <li><strong>Confiança:</strong> transparência no contacto e nos prazos.</li>
-                <li><strong>Organização:</strong> método claro em cada etapa da obra.</li>
-                <li><strong>Responsabilidade:</strong> compromisso real com a segurança.</li>
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* Bottom CTA */}
       <section className="py-16 bg-brand-navy-900 text-white">
         <Reveal className="max-w-4xl mx-auto px-4 text-center space-y-5">
@@ -156,10 +104,10 @@ export default function About() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/projetos"
+              to="/servicos"
               className="inline-flex items-center gap-2 border border-slate-500 hover:border-white text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
             >
-              <span>Ver projetos realizados</span>
+              <span>Ver áreas de atuação</span>
             </Link>
           </div>
         </Reveal>

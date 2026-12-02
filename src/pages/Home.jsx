@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Phone, MessageSquare, MapPin } from 'lucide-react';
+import { ArrowRight, Phone, MessageSquare, MapPin, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO, SERVICE_BRANCHES } from '../data/companyData';
-import { useProjects } from '../context/ProjectContext';
 import ServicesMarquee from '../components/ServicesMarquee';
 import BranchWorksReel from '../components/BranchWorksReel';
 import Reveal from '../components/Reveal';
@@ -10,7 +9,6 @@ import BlueprintSpotlight from '../components/BlueprintSpotlight';
 import { trackWhatsAppClick, trackPhoneClick } from '../utils/analytics';
 
 export default function Home() {
-  const { projects } = useProjects();
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
@@ -134,7 +132,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            <Reveal direction="left" className="lg:col-span-6 space-y-6">
+            <Reveal direction="left" className="lg:col-span-6 space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan-700">
                 Quem Somos
               </p>
@@ -142,33 +140,24 @@ export default function Home() {
                 Conheça a Jotta Solution
               </h2>
               <p className="text-base text-slate-700 leading-relaxed">
-                Construir ou renovar um imóvel exige mais do que mão de obra avulsa: exige planeamento técnico, coerência entre especialidades e responsabilidade real sobre cada etapa no terreno.
+                A <strong>Jotta Solution Lda</strong> é uma empresa dedicada a oferecer soluções técnicas completas, pautadas pelo profissionalismo, qualidade e compromisso com cada cliente.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed">
-                A <strong>Jotta Solution Lda</strong> atua em todo <strong>Moçambique</strong> organizando todas as valências necessárias num único parceiro — evitando falhas de comunicação entre projetistas, pedreiros, eletricistas, canalizadores e equipas de segurança.
+              <p className="text-base text-slate-700 leading-relaxed">
+                Actuamos em diferentes áreas, reunindo conhecimento técnico, experiência e uma equipa preparada para responder às necessidades de cada projecto, desde a concepção até à execução.
+              </p>
+              <p className="text-base text-slate-700 leading-relaxed">
+                A nossa prioridade é entregar resultados com rigor, responsabilidade e atenção ao detalhe, construindo relações de confiança e garantindo um elevado padrão de qualidade em tudo o que fazemos.
+              </p>
+              <p className="text-base font-bold text-brand-navy-950 border-l-4 border-brand-cyan-600 pl-4 py-1">
+                Jotta Solution Lda: Qualidade, confiança e excelência em cada solução.
               </p>
 
-              <ul className="space-y-3 pt-2">
-                <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
-                  <span><strong>Do desenho à entrega:</strong> concebemos a planta e executamos a obra com rigor técnico.</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
-                  <span><strong>Equipa identificada no local:</strong> profissionais uniformizados e supervisionados em campo.</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
-                  <span><strong>Comunicação transparente:</strong> explicamos cada fase, material e solução antes de começar.</span>
-                </li>
-              </ul>
-
-              <div className="pt-4">
+              <div className="pt-3">
                 <Link
                   to="/sobre"
                   className="group inline-flex items-center gap-2 text-sm font-bold text-brand-navy-950 hover:text-brand-cyan-700 transition-colors border-b-2 border-brand-cyan-500 pb-1"
                 >
-                  <span>Conhecer a nossa missão e valores</span>
+                  <span>Conhecer melhor a Jotta Solution</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
                 </Link>
               </div>
@@ -309,72 +298,9 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          OS NOSSOS TRABALHOS FALAM POR NÓS — ÍNDICE EDITORIAL SEM REPETIR FOTOS
-          ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-brand-cream border-b border-brand-cream-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan-700 mb-2">
-                Portfólio Comprovado
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold font-heading text-brand-navy-950">
-                Os nossos trabalhos falam por nós.
-              </h2>
-              <p className="mt-3 text-base text-slate-700 leading-relaxed">
-                Cada obra e instalação acima possui uma ficha técnica completa no nosso portfólio. Aceda diretamente ao estudo detalhado de qualquer projeto executado em Moçambique.
-              </p>
-            </div>
-
-            <Link
-              to="/projetos"
-              className="group inline-flex items-center gap-2 border border-brand-navy-950 text-brand-navy-950 hover:bg-brand-navy-950 hover:text-white text-sm font-semibold px-5 py-3 rounded-sm transition-all duration-300 shrink-0"
-            >
-              <span>Ver portfólio completo</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </Reveal>
-
-          <div className="divide-y divide-brand-cream-border border-y border-brand-cream-border bg-brand-cream-light">
-            {projects.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 45}>
-                <Link
-                  to={`/projetos/${project.id}`}
-                  className="group p-5 sm:px-8 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-brand-cream-deep/60 transition-colors"
-                >
-                  <div className="space-y-1 max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="font-bold uppercase tracking-wider text-brand-cyan-700">
-                        {project.category}
-                      </span>
-                      <span className="text-slate-400">•</span>
-                      <span className="text-slate-600">{project.location}</span>
-                    </div>
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-brand-navy-950 group-hover:text-brand-cyan-700 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-brand-navy-950 group-hover:text-brand-cyan-700 shrink-0">
-                    <span>Ver ficha da obra</span>
-                    <ArrowRight className="w-4 h-4 text-brand-cyan-600 transition-transform duration-300 group-hover:translate-x-1.5" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
           PORQUÊ ESCOLHER A JOTTA SOLUTION? + PROCESSO DE TRABALHO
           ========================================================================= */}
-      <section className="py-20 sm:py-24 bg-brand-cream-deep/50 border-b border-brand-cream-border">
+      <section className="py-20 sm:py-24 bg-brand-cream border-b border-brand-cream-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <Reveal className="max-w-2xl mb-14">
