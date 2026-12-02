@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, MessageSquare, MapPin, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Phone, MessageSquare, MapPin, Check } from 'lucide-react';
 import { COMPANY_INFO, SERVICE_BRANCHES } from '../data/companyData';
 import ServicesMarquee from '../components/ServicesMarquee';
 import BranchWorksReel from '../components/BranchWorksReel';
@@ -266,18 +266,18 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Right: Contrast Navy Services Checklist Panel */}
-                    <div className="lg:col-span-6 p-6 sm:p-7 border-l-4 border-brand-cyan-500 bg-brand-navy-950 text-white shadow-md">
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-cyan-400 mb-4">
+                    {/* Right: Soft Integrated Architectural Slate-Blue Services Panel */}
+                    <div className="lg:col-span-6 p-7 sm:p-9 bg-[#EBF0F6] border border-[#D4E0EC] border-l-[3px] border-l-brand-navy-800">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-navy-800 mb-5">
                         O que fazemos nesta área:
                       </p>
-                      <ul className="space-y-3">
+                      <ul className="space-y-4">
                         {branch.items.map((sub, i) => (
                           <li
                             key={i}
-                            className="flex items-start gap-3 text-sm sm:text-base text-slate-100 font-medium"
+                            className="flex items-start gap-3 text-sm sm:text-base text-slate-800 font-medium leading-relaxed"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-brand-cyan-400 mt-1 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-brand-navy-700/80 stroke-[2.2] mt-1.5 shrink-0" />
                             <span>{sub}</span>
                           </li>
                         ))}

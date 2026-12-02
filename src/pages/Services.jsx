@@ -6,7 +6,7 @@ import {
   Zap,
   Camera,
   Droplets,
-  CheckCircle2,
+  Check,
   ArrowRight,
   MessageSquare
 } from 'lucide-react';
@@ -142,14 +142,14 @@ export default function Services() {
                           </div>
                         )}
 
-                        <div className="p-5 border-l-4 border-brand-cyan-500 bg-brand-navy-950 text-white shadow-md space-y-2.5">
-                          <p className="text-xs font-bold uppercase tracking-wider text-brand-cyan-400">
+                        <div className="p-7 sm:p-8 bg-[#EBF0F6] border border-[#D4E0EC] border-l-[3px] border-l-brand-navy-800 space-y-4">
+                          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-navy-800">
                             O que fazemos nesta área:
                           </p>
-                          <ul className="space-y-2">
+                          <ul className="space-y-3.5">
                             {branch.items.map((item, i) => (
-                              <li key={i} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-100 font-medium">
-                                <CheckCircle2 className="w-4 h-4 text-brand-cyan-400 shrink-0 mt-1" />
+                              <li key={i} className="flex items-start gap-3 text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                                <Check className="w-3.5 h-3.5 text-brand-navy-700/80 stroke-[2.2] shrink-0 mt-1.5" />
                                 <span>{item}</span>
                               </li>
                             ))}
