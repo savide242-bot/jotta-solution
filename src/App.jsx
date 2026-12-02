@@ -26,6 +26,37 @@ function ScrollToTop() {
   return null;
 }
 
+function AnimatedMain() {
+  const location = useLocation();
+
+  return (
+    <main key={location.pathname} className="flex-grow animate-page-enter">
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/sobre" element={<About />} />
+        <Route path="/servicos" element={<Services />} />
+        <Route path="/servicos/:slug" element={<ServiceDetail />} />
+        <Route path="/projetos" element={<Projects />} />
+        <Route path="/projetos/:id" element={<ProjectDetail />} />
+        <Route path="/contactos" element={<Contact />} />
+
+        {/* Dedicated Campaign Landing URLs */}
+        <Route path="/construcao-civil" element={<ServiceDetail defaultSlug="construcao-civil" />} />
+        <Route path="/pintura-residencial" element={<ServiceDetail defaultSlug="pintura-residencial" />} />
+        <Route path="/desenho-de-plantas" element={<ServiceDetail defaultSlug="desenho-de-plantas" />} />
+        <Route path="/instalacoes-eletricas" element={<ServiceDetail defaultSlug="engenharia-e-eletricidade" />} />
+        <Route path="/refrigeracao" element={<ServiceDetail defaultSlug="refrigeracao" />} />
+        <Route path="/canalizacao" element={<ServiceDetail defaultSlug="canalizacao" />} />
+        <Route path="/cftv" element={<ServiceDetail defaultSlug="seguranca-eletronica" />} />
+        <Route path="/starlink" element={<ServiceDetail defaultSlug="seguranca-eletronica" />} />
+        <Route path="/portoes-automaticos" element={<ServiceDetail defaultSlug="seguranca-eletronica" />} />
+
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </main>
+  );
+}
+
 export default function App() {
   return (
     <ProjectProvider>
@@ -35,30 +66,7 @@ export default function App() {
         <div className="flex flex-col min-h-screen bg-brand-cream text-slate-800 selection:bg-brand-cyan-500 selection:text-white">
           <Navbar />
 
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/sobre" element={<About />} />
-              <Route path="/servicos" element={<Services />} />
-              <Route path="/servicos/:slug" element={<ServiceDetail />} />
-              <Route path="/projetos" element={<Projects />} />
-              <Route path="/projetos/:id" element={<ProjectDetail />} />
-              <Route path="/contactos" element={<Contact />} />
-
-              {/* Dedicated Campaign Landing URLs */}
-              <Route path="/construcao-civil" element={<ServiceDetail defaultSlug="construcao-civil" />} />
-              <Route path="/pintura-residencial" element={<ServiceDetail defaultSlug="pintura-residencial" />} />
-              <Route path="/desenho-de-plantas" element={<ServiceDetail defaultSlug="desenho-de-plantas" />} />
-              <Route path="/instalacoes-eletricas" element={<ServiceDetail defaultSlug="engenharia-e-eletricidade" />} />
-              <Route path="/refrigeracao" element={<ServiceDetail defaultSlug="refrigeracao" />} />
-              <Route path="/canalizacao" element={<ServiceDetail defaultSlug="canalizacao" />} />
-              <Route path="/cftv" element={<ServiceDetail defaultSlug="seguranca-eletronica" />} />
-              <Route path="/starlink" element={<ServiceDetail defaultSlug="seguranca-eletronica" />} />
-              <Route path="/portoes-automaticos" element={<ServiceDetail defaultSlug="seguranca-eletronica" />} />
-
-              <Route path="*" element={<Home />} />
-            </Routes>
-          </main>
+          <AnimatedMain />
 
           <Footer />
           <Lightbox />

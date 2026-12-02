@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Phone, MessageSquare, MapPin, Clock, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO, SERVICE_BRANCHES, SPECIALIZED_SERVICES, OTHER_SERVICES } from '../data/companyData';
+import Reveal from '../components/Reveal';
 import { trackQuoteSubmit, trackWhatsAppClick, trackPhoneClick } from '../utils/analytics';
 
 export default function Contact() {
@@ -74,11 +75,24 @@ export default function Contact() {
   };
 
   return (
-    <div className="bg-brand-cream text-slate-800">
+    <div className="bg-brand-cream text-slate-800 overflow-x-clip">
       
       {/* Header */}
-      <section className="bg-brand-navy-950 text-white py-16 sm:py-20 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-brand-navy-950 text-white py-16 sm:py-20 border-b border-slate-800 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.06] animate-grid-drift pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #22D3EE 1px, transparent 1px), linear-gradient(to bottom, #22D3EE 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan-400/45 to-transparent animate-blueprint-scan pointer-events-none"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="hero-animate-1 text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-400 mb-3">
               Contactos e Orçamentos • {COMPANY_INFO.location}
@@ -99,8 +113,8 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
             
             {/* Left Column: Minimalist Editorial Quote Form (matching user reference) */}
-            <div className="lg:col-span-7">
-              <div className="bg-brand-cream-light border border-brand-cream-border p-7 sm:p-12">
+            <Reveal direction="up" className="lg:col-span-7">
+              <div className="bg-brand-cream-light border border-brand-cream-border p-7 sm:p-12 shadow-sm">
                 <div className="mb-10">
                   <h2 className="text-2xl sm:text-4xl font-extrabold font-heading uppercase tracking-tight text-brand-navy-950">
                     Solicitar Orçamento
@@ -294,10 +308,10 @@ export default function Contact() {
                   </form>
                 )}
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Column: Direct Contact Info */}
-            <div className="lg:col-span-5 space-y-8">
+            <Reveal direction="right" delay={120} className="lg:col-span-5 space-y-8">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-cyan-700 mb-2">
                   Canais Diretos
@@ -327,7 +341,7 @@ export default function Contact() {
               </div>
 
               <div className="space-y-4 border-t border-brand-cream-border pt-6">
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 transition-transform duration-200 hover:translate-x-1">
                   <Phone className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -343,7 +357,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 transition-transform duration-200 hover:translate-x-1">
                   <Mail className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -358,7 +372,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 transition-transform duration-200 hover:translate-x-1">
                   <MapPin className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -373,7 +387,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
+                <div className="flex items-start gap-3.5 transition-transform duration-200 hover:translate-x-1">
                   <Clock className="w-5 h-5 text-brand-cyan-600 shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -385,7 +399,7 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
           </div>
         </div>

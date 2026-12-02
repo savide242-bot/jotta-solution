@@ -38,8 +38,21 @@ export default function Services() {
     <div className="bg-brand-cream text-slate-800 overflow-x-clip">
       
       {/* Page Header */}
-      <section className="bg-brand-navy-950 text-white py-16 sm:py-24 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-brand-navy-950 text-white py-16 sm:py-24 border-b border-slate-800 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.06] animate-grid-drift pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #22D3EE 1px, transparent 1px), linear-gradient(to bottom, #22D3EE 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan-400/45 to-transparent animate-blueprint-scan pointer-events-none"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="hero-animate-1 text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-400 mb-3">
               Ramos de Atuação da Jotta Solution Lda
@@ -148,8 +161,8 @@ export default function Services() {
                           </p>
                           <ul className="space-y-3.5">
                             {branch.items.map((item, i) => (
-                              <li key={i} className="flex items-start gap-3 text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
-                                <Check className="w-3.5 h-3.5 text-brand-navy-700/80 stroke-[2.2] shrink-0 mt-1.5" />
+                              <li key={i} className="group/item flex items-start gap-3 text-sm sm:text-base text-slate-800 font-medium leading-relaxed transition-transform duration-200 hover:translate-x-1">
+                                <Check className="w-3.5 h-3.5 text-brand-navy-700/80 group-hover/item:text-brand-cyan-700 stroke-[2.2] shrink-0 mt-1.5 transition-colors" />
                                 <span>{item}</span>
                               </li>
                             ))}

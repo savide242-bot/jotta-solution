@@ -9,8 +9,21 @@ export default function About() {
     <div className="bg-brand-cream text-slate-800 overflow-x-clip">
       
       {/* Header */}
-      <section className="bg-brand-navy-950 text-white py-16 sm:py-24 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-brand-navy-950 text-white py-16 sm:py-24 border-b border-slate-800 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.06] animate-grid-drift pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #22D3EE 1px, transparent 1px), linear-gradient(to bottom, #22D3EE 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan-400/45 to-transparent animate-blueprint-scan pointer-events-none"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="hero-animate-1 text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan-400 mb-3">
               Sobre Nós • {COMPANY_INFO.location}
@@ -69,12 +82,18 @@ export default function About() {
 
             <div className="lg:col-span-5">
               <Reveal variant="curtain" delay={120}>
-                <div className="border border-brand-cream-border bg-brand-cream-light p-3">
-                  <img
-                    src="/images/obra-fase-2-betonagem.jpg"
-                    alt="Equipa técnica da Jotta Solution em execução de obra"
-                    className="w-full h-[380px] object-cover"
-                  />
+                <div className="relative border border-brand-cream-border bg-brand-cream-light p-3 group shadow-sm hover:shadow-xl transition-all duration-500">
+                  <span aria-hidden="true" className="pointer-events-none absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-brand-cyan-600/60 group-hover:border-brand-cyan-600 transition-colors z-10" />
+                  <span aria-hidden="true" className="pointer-events-none absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-brand-cyan-600/60 group-hover:border-brand-cyan-600 transition-colors z-10" />
+                  <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-brand-cyan-600/60 group-hover:border-brand-cyan-600 transition-colors z-10" />
+                  <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-brand-cyan-600/60 group-hover:border-brand-cyan-600 transition-colors z-10" />
+                  <div className="overflow-hidden">
+                    <img
+                      src="/images/obra-fase-2-betonagem.jpg"
+                      alt="Equipa técnica da Jotta Solution em execução de obra"
+                      className="w-full h-[380px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
                   <p className="pt-3 px-2 text-xs text-slate-600">
                     Equipa Jotta Solution uniformizada durante trabalhos de betonagem em obra.
                   </p>

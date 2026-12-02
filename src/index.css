@@ -160,6 +160,107 @@
   transform: scale(1);
 }
 
+/* Blueprint Laser Scanline (Hero & Engineering Headers) */
+@keyframes blueprint-scan {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+.animate-blueprint-scan {
+  animation: blueprint-scan 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle Engineering Float (Hero CAD Telemetry Panel) */
+@keyframes arch-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-arch-float {
+  animation: arch-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Page Route Entrance Transition */
+@keyframes page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Mobile Menu Smooth Dropdown */
+@keyframes dropdown-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdown-enter 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Architectural Line Draw on Scroll */
+.line-draw-hidden {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.line-draw-visible {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Soft 24h Support Ambient Pulse (WhatsApp FAB & Status Dot) */
+@keyframes soft-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* Accessibility: honor reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
@@ -168,7 +269,12 @@
   .hero-animate-1,
   .hero-animate-2,
   .hero-animate-3,
-  .hero-animate-4 {
+  .hero-animate-4,
+  .animate-blueprint-scan,
+  .animate-arch-float,
+  .animate-page-enter,
+  .animate-dropdown,
+  .animate-soft-pulse {
     animation: none !important;
     transform: none !important;
     clip-path: none !important;

@@ -61,27 +61,27 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
-                <Link to="/" className="hover:text-brand-cyan-400 transition-colors">
+                <Link to="/" className="inline-block hover:text-brand-cyan-400 hover:translate-x-1 transition-all duration-200">
                   Início
                 </Link>
               </li>
               <li>
-                <Link to="/sobre" className="hover:text-brand-cyan-400 transition-colors">
+                <Link to="/sobre" className="inline-block hover:text-brand-cyan-400 hover:translate-x-1 transition-all duration-200">
                   Sobre Nós
                 </Link>
               </li>
               <li>
-                <Link to="/servicos" className="hover:text-brand-cyan-400 transition-colors">
+                <Link to="/servicos" className="inline-block hover:text-brand-cyan-400 hover:translate-x-1 transition-all duration-200">
                   Serviços
                 </Link>
               </li>
               <li>
-                <Link to="/projetos" className="hover:text-brand-cyan-400 transition-colors">
+                <Link to="/projetos" className="inline-block hover:text-brand-cyan-400 hover:translate-x-1 transition-all duration-200">
                   Projetos Realizados
                 </Link>
               </li>
               <li>
-                <Link to="/contactos" className="hover:text-brand-cyan-400 transition-colors">
+                <Link to="/contactos" className="inline-block hover:text-brand-cyan-400 hover:translate-x-1 transition-all duration-200">
                   Contactos
                 </Link>
               </li>
@@ -98,7 +98,7 @@ export default function Footer() {
                 <li key={branch.id}>
                   <Link
                     to={`/servicos/${branch.id}`}
-                    className="hover:text-brand-cyan-400 transition-colors"
+                    className="inline-block hover:text-brand-cyan-400 hover:translate-x-1 transition-all duration-200"
                   >
                     {branch.name}
                   </Link>

@@ -41,6 +41,12 @@ export default function BlueprintSpotlight({
         }}
       />
 
+      {/* Precision Top Architectural Laser Hairline */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brand-cyan-500/80 to-transparent scale-x-0 group-hover/spot:scale-x-100 transition-transform duration-500 origin-center"
+      />
+
       {/* Precision Corner Crosshair Brackets that lock on hover */}
       <span
         aria-hidden="true"

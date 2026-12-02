@@ -5,7 +5,7 @@ export default function Reveal({
   className = '',
   delay = 0,
   direction = 'up',
-  variant = 'slide' // 'slide' | 'curtain' | 'scale'
+  variant = 'slide' // 'slide' | 'curtain' | 'scale' | 'line'
 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -29,12 +29,29 @@ export default function Reveal({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  if (variant === 'line') {
+    return (
+      <div
+        ref={ref}
+        style={{
+          transitionDelay: `${delay}ms`,
+          transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)'
+        }}
+        className={`origin-left transition-all duration-900 ${
+          visible ? 'line-draw-visible' : 'line-draw-hidden'
+        } ${className}`}
+      >
+        {children}
+      </div>
+    );
+  }
 
   if (variant === 'curtain') {
     return (
@@ -72,11 +89,11 @@ export default function Reveal({
 
   const hiddenTransform =
     direction === 'up'
-      ? 'translate-y-8'
+      ? 'translate-y-7'
       : direction === 'left'
-      ? '-translate-x-8'
+      ? '-translate-x-7'
       : direction === 'right'
-      ? 'translate-x-8'
+      ? 'translate-x-7'
       : '';
 
   return (

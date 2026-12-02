@@ -37,6 +37,10 @@ export default {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         heading: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
       },
+      transitionDuration: {
+        800: '800ms',
+        900: '900ms',
+      },
     },
   },
   plugins: [],

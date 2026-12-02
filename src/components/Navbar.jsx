@@ -77,10 +77,10 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-medium transition-colors py-1 relative ${
+                  className={`text-sm font-medium transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-cyan-600 after:origin-left after:transition-transform after:duration-300 ${
                     isActive
-                      ? 'text-brand-navy-950 font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-cyan-600'
-                      : 'text-slate-600 hover:text-brand-navy-950'
+                      ? 'text-brand-navy-950 font-semibold after:scale-x-100'
+                      : 'text-slate-600 hover:text-brand-navy-950 after:scale-x-0 hover:after:scale-x-100'
                   }`}
                 >
                   {link.name}
@@ -93,7 +93,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center">
             <Link
               to="/contactos"
-              className="bg-brand-navy-950 hover:bg-brand-navy-800 text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors border border-brand-navy-900"
+              className="btn-sweep bg-brand-navy-950 hover:bg-brand-navy-800 text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition-all duration-300 border border-brand-navy-900 hover:shadow-md"
             >
               Solicitar orçamento
             </Link>
@@ -109,7 +109,7 @@ export default function Navbar() {
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-1.5 text-slate-700 hover:text-brand-navy-950"
+              className="p-1.5 text-slate-700 hover:text-brand-navy-950 transition-colors"
               aria-label="Menu de navegação"
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -119,7 +119,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="lg:hidden bg-brand-cream-light border-t border-brand-cream-border px-4 py-4 space-y-1">
+          <div className="animate-dropdown lg:hidden bg-brand-cream-light border-t border-brand-cream-border px-4 py-4 space-y-1">
             {navLinks.map((link) => {
               const isActive =
                 link.path === '/'
