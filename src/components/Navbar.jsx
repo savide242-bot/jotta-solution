@@ -7,14 +7,7 @@ import { trackWhatsAppClick, trackPhoneClick } from '../utils/analytics';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     setIsOpen(false);
@@ -37,43 +30,39 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-brand-cream-light">
+    <header className="relative z-40 w-full bg-brand-cream-light">
       {/* Top Institutional Bar */}
-      <div className="bg-brand-navy-950 text-slate-300 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-slate-400">
-            <MapPin className="w-3.5 h-3.5 text-brand-cyan-400 shrink-0" />
+      <div className="bg-brand-navy-950 text-slate-300 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-slate-400 shrink-0">
+            <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-cyan-400 shrink-0" />
             <span>{COMPANY_INFO.location}</span>
           </div>
 
-          <div className="flex items-center gap-5 ml-auto">
+          <div className="flex items-center gap-3 sm:gap-5 ml-auto">
             <a
               href={`tel:${COMPANY_INFO.phone}`}
               onClick={() => trackPhoneClick('navbar_top')}
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors font-medium"
+              className="inline-flex items-center gap-1 text-slate-200 hover:text-white transition-colors font-medium whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 text-brand-cyan-400" />
+              <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-cyan-400 shrink-0" />
               <span>{COMPANY_INFO.phoneDisplay}</span>
             </a>
 
             <button
               onClick={handleWhatsAppClick}
-              className="inline-flex items-center gap-1.5 text-brand-cyan-400 hover:text-brand-cyan-300 transition-colors font-medium"
+              className="inline-flex items-center gap-1 text-brand-cyan-400 hover:text-brand-cyan-300 transition-colors font-medium shrink-0"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <MessageSquare className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>WhatsApp</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <nav
-        className={`w-full bg-brand-cream-light transition-shadow duration-200 border-b border-brand-cream-border ${
-          scrolled ? 'shadow-md py-3' : 'py-4'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      {/* Main Navigation — Slim & Compact */}
+      <nav className="w-full bg-brand-cream-light border-b border-brand-cream-border py-2.5 sm:py-3.5">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           <Logo />
 
           {/* Desktop Navigation Links */}
@@ -111,26 +100,26 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden shrink-0">
             <Link
               to="/contactos"
-              className="bg-brand-navy-950 text-white text-xs font-semibold px-3.5 py-2 rounded-sm"
+              className="bg-brand-navy-950 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-sm whitespace-nowrap"
             >
               Orçamento
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-slate-700 hover:text-brand-navy-950"
+              className="p-1.5 text-slate-700 hover:text-brand-navy-950"
               aria-label="Menu de navegação"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="lg:hidden bg-brand-cream-light border-t border-brand-cream-border px-4 py-5 space-y-1">
+          <div className="lg:hidden bg-brand-cream-light border-t border-brand-cream-border px-4 py-4 space-y-1">
             {navLinks.map((link) => {
               const isActive =
                 link.path === '/'
@@ -151,7 +140,7 @@ export default function Navbar() {
               );
             })}
 
-            <div className="pt-4 mt-3 border-t border-slate-100 flex flex-col gap-2.5">
+            <div className="pt-4 mt-3 border-t border-brand-cream-border flex flex-col gap-2.5">
               <Link
                 to="/contactos"
                 className="w-full text-center bg-brand-navy-950 text-white font-semibold text-sm py-3 rounded-sm"

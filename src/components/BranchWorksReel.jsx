@@ -6,8 +6,9 @@ import { useProjects } from '../context/ProjectContext';
 /**
  * Slow, digestible, infinite horizontal reel for works within a Branch.
  * - Matches the uniform Cream architectural palette.
- * - Shows FULL title and FULL description below every photo (never truncated with "...").
- * - Auto-scrolls slowly (~33px/s) and pauses immediately on touch, drag, wheel, or hover.
+ * - Shows FULL title and FULL description below every photo.
+ * - Preserves native vertical & horizontal touch scrolling (`touch-action: pan-x pan-y`)
+ *   so mobile users NEVER get stuck when scrolling up or down over the reel.
  */
 export default function BranchWorksReel({ works = [], branchName = '' }) {
   const { openLightbox } = useProjects();
@@ -15,6 +16,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
   const floatScrollRef = useRef(0);
   const pauseUntilRef = useRef(0);
   const isHoveringRef = useRef(false);
+  const isTouchingRef = useRef(false);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
@@ -47,6 +49,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
       const now = Date.now();
       const isPaused =
         isHoveringRef.current ||
+        isTouchingRef.current ||
         isDraggingRef.current ||
         now < pauseUntilRef.current;
 
@@ -90,6 +93,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
     }
   };
 
+  // Mouse-only click-and-drag (touch devices use native smooth scrolling without interference)
   const handleMouseDown = (e) => {
     const el = trackRef.current;
     if (!el) return;
@@ -121,6 +125,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
 
   const resumeNow = () => {
     isHoveringRef.current = false;
+    isTouchingRef.current = false;
     pauseUntilRef.current = 0;
     setPausedByInteraction(false);
   };
@@ -149,7 +154,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
         </div>
       </div>
 
-      {/* Infinite Slow Draggable / Swipeable Reel */}
+      {/* Infinite Slow Draggable / Swipeable Reel with Native Vertical Page Scroll Preserved */}
       <div
         ref={trackRef}
         onScroll={handleManualScroll}
@@ -164,11 +169,23 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={stopDragging}
-        onTouchStart={() => markUserInteraction(6000)}
-        onTouchMove={() => markUserInteraction(6000)}
-        onTouchEnd={() => markUserInteraction(5000)}
-        onWheel={() => markUserInteraction(5000)}
-        className="no-scrollbar flex items-stretch gap-5 overflow-x-auto touch-pan-x cursor-grab active:cursor-grabbing select-none pb-2"
+        onTouchStart={() => {
+          isTouchingRef.current = true;
+          markUserInteraction(5000);
+        }}
+        onTouchEnd={() => {
+          isTouchingRef.current = false;
+          markUserInteraction(4500);
+        }}
+        onTouchCancel={() => {
+          isTouchingRef.current = false;
+        }}
+        onWheel={() => markUserInteraction(4500)}
+        style={{
+          touchAction: 'pan-x pan-y',
+          WebkitOverflowScrolling: 'touch'
+        }}
+        className="no-scrollbar flex items-stretch gap-5 overflow-x-auto cursor-grab active:cursor-grabbing md:select-none pb-2"
         aria-label={`Galeria de trabalhos realizados em ${branchName}`}
       >
         {[...slides, ...slides].map((slide, idx) => {
@@ -176,7 +193,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
           return (
             <figure
               key={`${slide.src}-${idx}`}
-              className="w-[300px] sm:w-[360px] shrink-0 bg-brand-cream border border-brand-cream-border overflow-hidden group/slide shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="w-[290px] sm:w-[360px] shrink-0 bg-brand-cream border border-brand-cream-border overflow-hidden group/slide shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div
@@ -199,7 +216,7 @@ export default function BranchWorksReel({ works = [], branchName = '' }) {
                   </span>
                 </div>
 
-                {/* FULL Title & FULL Description — zero line-clamp truncation */}
+                {/* FULL Title & FULL Description */}
                 <figcaption className="p-4 sm:p-5 space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-brand-cyan-700 leading-snug">
                     {slide.workTitle}

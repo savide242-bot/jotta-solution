@@ -49,7 +49,7 @@ export default function ServiceDetail({ defaultSlug }) {
   };
 
   return (
-    <div className="bg-brand-cream text-slate-800 overflow-x-hidden">
+    <div className="bg-brand-cream text-slate-800 overflow-x-clip">
       
       {/* Breadcrumb Bar */}
       <div className="bg-brand-cream-deep/70 border-b border-brand-cream-border py-3.5 px-4 sm:px-6 lg:px-8">

@@ -37,7 +37,7 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-brand-cream text-slate-800 overflow-x-hidden">
+    <div className="bg-brand-cream text-slate-800 overflow-x-clip">
       
       {/* =========================================================================
           HERO SECTION — PRIMEIRA IMPRESSÃO DE AUTORIDADE

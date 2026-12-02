@@ -16,7 +16,7 @@ export default function Projects() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="bg-brand-cream text-slate-800 overflow-x-hidden">
+    <div className="bg-brand-cream text-slate-800 overflow-x-clip">
       
       {/* Header */}
       <section className="bg-brand-navy-950 text-white py-16 sm:py-24 border-b border-slate-800">
